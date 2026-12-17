@@ -1,1 +1,168 @@
-# dIOSgen
+<p align="center">
+  <img src="https://diosgen.adx.cool/assets/brand/app-icon.svg" width="96" alt="">
+</p>
+
+<h1 align="center">dIOSgen</h1>
+
+<p align="center">
+  A Mac app that organises your iPhone Home Screen, over Wi-Fi, with the AI of your choice.<br>
+  Free. Pro version planned.
+</p>
+
+<p align="center">
+  <a href="https://diosgen.adx.cool">Website</a> ·
+  <a href="https://diosgen.adx.cool/fr/">Site en français</a> ·
+  <a href="../../releases">Releases</a> ·
+  <a href="../../issues">Issues</a>
+</p>
+
+![The dIOSgen window sorting a synthetic Home Screen by icon colour](https://diosgen.adx.cool/assets/brand/og.png)
+
+<sub>Illustration with invented apps. The app shows your own iPhone.</sub>
+
+---
+
+dIOSgen reads your iPhone's Home Screen and shows every page side by side on your Mac. Type what you want ("put the games in a folder", "travel apps on page 1"), or pick a template: by icon colour, alphabetical, by theme in folders, by usage. dIOSgen proposes a layout, you keep or refuse each group, and you click **Apply**. The new layout goes to the iPhone over Wi-Fi, after a full backup.
+
+> **Status: not released yet.** This repository holds the project page, the releases and the issue tracker. Watch it (**Watch › Custom › Releases**) to hear when the first version is out. The interface is in French for now; English is planned.
+
+## Contents
+
+- [What it does](#what-it-does)
+- [Requirements](#requirements)
+- [Getting started](#getting-started)
+- [Choosing an AI](#choosing-an-ai)
+- [Sorting by usage (Screen Time)](#sorting-by-usage-screen-time)
+- [AI agents (MCP)](#ai-agents-mcp)
+- [Templates and themes](#templates-and-themes)
+- [Wallpapers and widget pages](#wallpapers-and-widget-pages)
+- [Safety](#safety)
+- [What dIOSgen can't do](#what-diosgen-cant-do)
+- [Pricing](#pricing)
+- [Feedback](#feedback)
+- [Credits](#credits)
+
+## What it does
+
+- **Every page at once.** Your whole Home Screen side by side, with a tray for apps you set aside and the App Library. Drag, drop, undo. The window uses your wallpaper.
+- **Sort with a sentence.** Type a request in the bar and the AI groups your apps into pages, folders or the App Library.
+- **Seven built-in templates.** By usage, Alphabetical, By icon colour, By theme in folders, Essentials on page 1, Travel, Focus. Colour and alphabet are computed on the Mac, instantly, without AI. You can edit them, reset them and write your own.
+- **Review before anything moves.** Each proposed group is shown in place. Keep it, refuse it, or send it to a folder or the App Library.
+- **Folders.** Create, fill, rename, reorder inside, sort by name or by use, or take a folder apart (right-click a folder). After an AI sort, no folder has more than 14 apps and no two folders share a name.
+- **Named layouts.** Save "Home", switch to "Travel", come back to "Home". New apps go at the end; removed apps are listed.
+- **Wi-Fi.** One cable to pair, then everything goes over Wi-Fi on the same network.
+- **Backups.** A full backup before every write, a readback after, and a Backups menu to restore any of them.
+
+## Requirements
+
+| | |
+|---|---|
+| Mac | Apple Silicon, macOS 26 or later |
+| iPhone | iOS 17 or later (iPad is not supported) |
+| Optional | Apple Intelligence turned on, for the free on-device model |
+
+## Getting started
+
+1. **Pair once by cable.** Plug in the iPhone, unlock it and tap **Trust**. Choose **USB** in the toolbar.
+2. **Then use Wi-Fi.** Choose **Wi-Fi** in the toolbar. The Mac and the iPhone must be on the same network. macOS asks for local network access the first time; allow it.
+3. **No iPhone at hand?** Choose **Demo**. It loads a synthetic Home Screen so you can try templates, layouts and the interface.
+
+## Choosing an AI
+
+Pick the source in the bar at the bottom of the window. The settings list what's available on this Mac.
+
+| Source | Cost | Where it runs |
+|---|---|---|
+| Apple's on-device model | Free | On your Mac (needs Apple Intelligence). Understands requests in English, French, German, Spanish and Italian |
+| Ollama | Free | On your Mac |
+| LM Studio, or any service on `localhost` | Free | On your Mac |
+| `claude` or `codex` command-line tools | Your existing plan | The provider's servers |
+| Any OpenAI-compatible or Anthropic API (OpenAI, Mistral, Gemini, OpenRouter, Groq…) | Your key | The provider's servers |
+
+Keys are stored in the macOS Keychain.
+
+**What the AI receives:** app names, where they are, and your sentence. Screen Time minutes are sent to an online AI only if you tick the box. Local and on-device sources send nothing off your Mac.
+
+## Sorting by usage (Screen Time)
+
+The **By usage** template puts what you open every day on your pages and moves rarely used and never-opened apps to folders or the App Library. It reads the Screen Time data your iPhone shares with your Mac:
+
+1. On the iPhone and on the Mac, turn on **Share Across Devices** in Screen Time settings, with the same Apple Account.
+2. Give dIOSgen **Full Disk Access** (System Settings › Privacy & Security).
+
+## AI agents (MCP)
+
+dIOSgen includes an MCP server, so an agent such as Claude Code, Codex or Cursor can read your Home Screen and propose a layout. It's off by default.
+
+1. In dIOSgen, open **Réglages › Agents** and allow agents.
+2. Copy the line shown there. For Claude Code it looks like this:
+
+   ```sh
+   claude mcp add diosgen -- "/Applications/dIOSgen.app/Contents/MacOS/diosgen-mcp"
+   ```
+
+   For Codex, add to `~/.codex/config.toml`:
+
+   ```toml
+   [mcp_servers.diosgen]
+   command = "/Applications/dIOSgen.app/Contents/MacOS/diosgen-mcp"
+   ```
+
+   Any other stdio MCP client can run the same binary.
+
+| Tool | What it does |
+|---|---|
+| `read_home_screen` | Returns apps, pages, folders and the Dock |
+| `propose_layout` | Sends groups (a page, a folder or the App Library) to dIOSgen for you to review |
+
+The agent can't accept its own proposal and can't write to the iPhone. The app listens on `127.0.0.1` only, and every request needs a token. What the agent reads goes to its AI provider.
+
+## Templates and themes
+
+A template is an instruction, never a list of your apps. You can share one as a `.diosrecipe` file or a `diosgen://recipe` link; dIOSgen shows the full instruction before you add it, and a template never runs on its own.
+
+The app includes a community gallery: eight templates (Digital detox, Student, Minimalist, Parent, Creative, Remote work, One-handed, Weekend) under **Templates › Communauté**, and five themes under **Personnaliser › Thème**.
+
+**Suggest a template:** in dIOSgen, open it, then **Partager › Enregistrer le fichier…**, and attach the `.diosrecipe` file to a [new issue](../../issues/new). Keep the instruction under 2,000 characters, in English or French, with no personal data and no links.
+
+## Wallpapers and widget pages
+
+Open **Personnaliser**:
+
+- **Wallpapers** generated from your layout's colours (plain, gradient, halos, stripes), at your iPhone's size. You save the image and set it yourself: iOS doesn't let an app change the wallpaper.
+- **Widget pages** (Zen, Dashboard, Essentials & calendar, Calm): page 1 keeps your widgets and a few apps, the rest goes to the App Library. They move widgets you already placed; dIOSgen can't create or remove widgets.
+- **Themes** (`.diostheme`): a wallpaper, an icon style and a widget page in one file.
+- **Custom icons**, tinted or with initials, installed through a configuration profile. In beta.
+
+## Safety
+
+- **Only Apply writes to the iPhone.** The AI, a template, an agent or a script can only propose.
+- **Backup, write, readback.** The whole layout is saved before each write and read back after it.
+- **Restore** any backup from the Backups menu.
+- **Apps are never deleted.** dIOSgen moves and groups icons. It doesn't remove apps or touch their data.
+- **Widgets, the Dock and existing folders** stay where they are unless a template or your request includes them.
+
+## What dIOSgen can't do
+
+- Run on the iPhone. iOS doesn't allow an app to rearrange the Home Screen, so the work happens on the Mac.
+- Set the wallpaper, or create or delete widgets.
+- Work with iPad.
+- Write anything without the Mac and the iPhone on the same network (or a cable).
+
+## Pricing
+
+All of the sorting is free, with Apple's model, Ollama or your own AI. A **Pro** version is planned at €9.99, paid once: hosted AI with no key or account, widget pages, and automatic updates. Nothing about Pro is final yet.
+
+## Feedback
+
+Bugs, questions and ideas go in [Issues](../../issues). Please say which Mac, macOS version, iPhone and iOS version you use, and whether you were on USB or Wi-Fi.
+
+## Credits
+
+dIOSgen builds on:
+
+- [Rejig](https://github.com/rejig-app/rejig) (MIT)
+- [ios-homescreen](https://github.com/YakupEmreYerli/ios-homescreen) by Yakup Emre Yerli (MIT)
+- [pymobiledevice3](https://github.com/doronz88/pymobiledevice3) (GPL-3.0-or-later)
+
+dIOSgen is not affiliated with Apple. iPhone, iOS, macOS and Apple Intelligence are trademarks of Apple Inc. Other product names belong to their owners.
