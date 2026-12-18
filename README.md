@@ -92,7 +92,7 @@ The **By usage** template puts what you open every day on your pages and puts ra
 
 **Clean up** gathers the apps you never open, or open less than a minute a day, in a « To delete » folder on page 1. **By usage** fills the same folder, so you only ever get one. An app installed recently can show up there: check it first. Apple apps that iOS won't let you delete are never suggested; they stay with the rarely used ones.
 
-**Deleting apps.** dIOSgen can delete the apps in « To delete », and only those. Guards: USB only, and the iPhone plugged in must be the one that was read; you tick each app yourself, nothing is ticked for you; you confirm a full iPhone backup made just before and type « DELETE » every time; apps iOS protects are never offered; you get a result app by app, then the iPhone is read again. It can't be undone: the app and its data on the iPhone are gone. The app can be downloaded again from the App Store, but not its data outside iCloud. You can still delete them on the iPhone yourself.
+**Deleting apps.** dIOSgen can delete any app from the Mac: hover it on your pages and click its cross, or right-click it. In « To delete » the cross is always shown and **Choose apps…** ticks several. Guards: USB only, with a single iPhone plugged in, the one that was read; you tick the full-backup box and type « DELETE » every time; apps iOS protects never get a cross; you get a result app by app, then the iPhone is read again, and the layout you're preparing and an open proposal stay as they are. It can't be undone: the app and its data on the iPhone are gone. The app can be downloaded again from the App Store, but not its data outside iCloud. You can still delete apps on the iPhone yourself.
 
 ## AI agents (MCP)
 
@@ -145,7 +145,7 @@ Customise is in beta. It reopens where you left it.
 - **Only Apply writes to the iPhone.** The AI, a template, an agent or a script can only propose.
 - **Backup, write, readback.** The whole layout is saved before each write and read back after it.
 - **Restore** any backup from the Backups menu.
-- **Nothing deleted behind your back.** dIOSgen moves and groups icons. It deletes only the apps you tick in « To delete », over USB, after you confirm a backup.
+- **Nothing deleted behind your back.** dIOSgen moves and groups icons. It deletes an app only when you click its cross, over USB, after you confirm a backup and type the word.
 - **Widgets, the Dock and existing folders** stay where they are unless a template or your request includes them.
 
 ## What dIOSgen can't do
