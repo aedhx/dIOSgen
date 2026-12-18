@@ -90,6 +90,8 @@ The **By usage** template puts what you open every day on your pages and moves r
 1. On the iPhone and on the Mac, turn on **Share Across Devices** in Screen Time settings, with the same Apple Account.
 2. Give dIOSgen **Full Disk Access** (System Settings › Privacy & Security).
 
+**Clean up.** dIOSgen never deletes an app: iOS only allows that on the iPhone, and it can't be undone. **Clean up** gathers the apps you never open, or open less than a minute a day, in a « To delete » folder on page 1. You apply, then delete them on the iPhone. Apple apps that iOS won't let you delete are never suggested.
+
 ## AI agents (MCP)
 
 dIOSgen includes an MCP server, so an agent such as Claude Code, Codex or Cursor can read your Home Screen and propose a layout. It's off by default.
@@ -129,10 +131,12 @@ The app includes a community gallery: eight templates (Digital detox, Student, M
 
 Open **Personnaliser**:
 
-- **Wallpapers** generated from your layout's colours (plain, gradient, halos, stripes), at your iPhone's size. You save the image and set it yourself: iOS doesn't let an app change the wallpaper.
+Customise is in beta. It reopens where you left it.
+
+- **Wallpapers**: drawn from your colours (plain, gradient, halos, stripes), your own photo, or an AI image made with Apple Intelligence (Image Playground) or your own model (Draw Things on your Mac, or your OpenAI, Gemini or OpenRouter key). Sent by AirDrop at your iPhone's size; you set it yourself, iOS doesn't let a Mac change the wallpaper.
 - **Widget pages** (Zen, Dashboard, Essentials & calendar, Calm): page 1 keeps your widgets and a few apps, the rest goes to the App Library. They move widgets you already placed; dIOSgen can't create or remove widgets.
 - **Themes** (`.diostheme`): a wallpaper, an icon style and a widget page in one file.
-- **Custom icons**, tinted or with initials, installed through a configuration profile. In beta.
+- **Custom icons**: tinted, initials, redrawn by AI in one style, or your own picture on any app. iOS doesn't let anyone change an app's icon, so dIOSgen prepares one picture and one shortcut per app that opens it, and sends them by AirDrop. You place each icon yourself on the iPhone, in about 30 seconds per app. Any app works. A Shortcuts banner shows for a second when the app opens, and these icons show no notification badges. **New** makes icons only for apps added since, in the same design.
 
 ## Safety
 
