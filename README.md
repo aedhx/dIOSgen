@@ -85,12 +85,12 @@ Keys are stored in the macOS Keychain.
 
 ## Sorting by usage (Screen Time)
 
-The **By usage** template puts what you open every day on your pages and moves rarely used and never-opened apps to folders or the App Library. It reads the Screen Time data your iPhone shares with your Mac:
+The **By usage** template puts what you open every day on your pages and puts rarely used apps in a folder and never-opened ones in « To delete ». It reads the Screen Time data your iPhone shares with your Mac:
 
 1. On the iPhone and on the Mac, turn on **Share Across Devices** in Screen Time settings, with the same Apple Account.
 2. Give dIOSgen **Full Disk Access** (System Settings › Privacy & Security).
 
-**Clean up.** dIOSgen never deletes an app: iOS only allows that on the iPhone, and it can't be undone. **Clean up** gathers the apps you never open, or open less than a minute a day, in a « To delete » folder on page 1. You apply, then delete them on the iPhone. Apple apps that iOS won't let you delete are never suggested.
+**Clean up.** dIOSgen never deletes an app: iOS only allows that on the iPhone, and it can't be undone. **Clean up** gathers the apps you never open, or open less than a minute a day, in a « To delete » folder on page 1. **By usage** fills the same folder, so you only ever get one. An app installed recently can show up there: check before you apply, then delete them on the iPhone. Apple apps that iOS won't let you delete are never suggested; they stay with the rarely used ones.
 
 ## AI agents (MCP)
 
