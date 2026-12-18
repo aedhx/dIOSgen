@@ -25,6 +25,8 @@
 dIOSgen reads your iPhone's Home Screen and shows every page side by side on your Mac. Type what you want ("put the games in a folder", "travel apps on page 1"), or pick a template: by icon colour, alphabetical, by theme in folders, by usage. dIOSgen proposes a layout, you keep or refuse each group, and you click **Apply**. The new layout goes to the iPhone over Wi-Fi, after a full backup.
 
 > **Status: not released yet.** This repository holds the project page, the releases and the issue tracker. Watch it (**Watch › Custom › Releases**) to hear when the first version is out. The interface is in French for now; English is planned.
+>
+> **Download:** once the first version is out, the notarized DMG will be at [releases/latest/download/dIOSgen.dmg](../../releases/latest/download/dIOSgen.dmg) (macOS 26, Apple Silicon, free).
 
 ## Contents
 
