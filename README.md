@@ -48,7 +48,7 @@ dIOSgen reads your iPhone's Home Screen and shows every page side by side on you
 - **Sort with a sentence.** Type a request in the bar and the AI groups your apps into pages, folders or the App Library.
 - **Seven built-in templates.** By usage, Alphabetical, By icon colour, By theme in folders, Essentials on page 1, Travel, Focus. Colour and alphabet are computed on the Mac, instantly, without AI. You can edit them, reset them and write your own.
 - **Review before anything moves.** Each proposed group is shown in place. Keep it, refuse it, or send it to a folder or the App Library.
-- **Folders.** Create, fill, rename, reorder inside, sort by name or by use, or take a folder apart (right-click a folder). After an AI sort, no folder has more than 14 apps and no two folders share a name.
+- **Folders.** Create, fill, rename, reorder inside. An open folder shows wide in the window, its pages side by side, with **By name**, **By usage** and **Take apart**; drag an app out onto any page. The **…** menu can merge duplicate folders. After an AI sort, no folder has more than 14 apps and no two folders share a name.
 - **Named layouts.** Save "Home", switch to "Travel", come back to "Home". New apps go at the end; removed apps are listed.
 - **Wi-Fi.** One cable to pair, then everything goes over Wi-Fi on the same network.
 - **Backups.** A full backup before every write, a readback after, and a Backups menu to restore any of them.
@@ -90,7 +90,9 @@ The **By usage** template puts what you open every day on your pages and puts ra
 1. On the iPhone and on the Mac, turn on **Share Across Devices** in Screen Time settings, with the same Apple Account.
 2. Give dIOSgen **Full Disk Access** (System Settings › Privacy & Security).
 
-**Clean up.** dIOSgen never deletes an app: iOS only allows that on the iPhone, and it can't be undone. **Clean up** gathers the apps you never open, or open less than a minute a day, in a « To delete » folder on page 1. **By usage** fills the same folder, so you only ever get one. An app installed recently can show up there: check before you apply, then delete them on the iPhone. Apple apps that iOS won't let you delete are never suggested; they stay with the rarely used ones.
+**Clean up** gathers the apps you never open, or open less than a minute a day, in a « To delete » folder on page 1. **By usage** fills the same folder, so you only ever get one. An app installed recently can show up there: check it first. Apple apps that iOS won't let you delete are never suggested; they stay with the rarely used ones.
+
+**Deleting apps.** dIOSgen can delete the apps in « To delete », and only those. Guards: USB only, and the iPhone plugged in must be the one that was read; you tick each app yourself, nothing is ticked for you; you confirm a full iPhone backup made just before and type « DELETE » every time; apps iOS protects are never offered; you get a result app by app, then the iPhone is read again. It can't be undone: the app and its data on the iPhone are gone. The app can be downloaded again from the App Store, but not its data outside iCloud. You can still delete them on the iPhone yourself.
 
 ## AI agents (MCP)
 
@@ -134,7 +136,7 @@ Open **Personnaliser**:
 Customise is in beta. It reopens where you left it.
 
 - **Wallpapers**: drawn from your colours (plain, gradient, halos, stripes), your own photo, or an AI image made with Apple Intelligence (Image Playground) or your own model (Draw Things on your Mac, or your OpenAI, Gemini or OpenRouter key). Sent by AirDrop at your iPhone's size; you set it yourself, iOS doesn't let a Mac change the wallpaper.
-- **Widget pages** (Zen, Dashboard, Essentials & calendar, Calm): page 1 keeps your widgets and a few apps, the rest goes to the App Library. They move widgets you already placed; dIOSgen can't create or remove widgets.
+- **Widget pages** (Zen, Dashboard, Essentials & calendar, Calm), *coming soon*: page 1 will keep your widgets and a few apps, the rest going to the App Library. They show in the app but don't run yet; moving widgets is coming soon too. dIOSgen can't create or remove widgets.
 - **Themes** (`.diostheme`): a wallpaper, an icon style and a widget page in one file.
 - **Custom icons**: tinted, initials, redrawn by AI in one style, or your own picture on any app. iOS doesn't let anyone change an app's icon, so dIOSgen prepares one picture and one shortcut per app that opens it, and sends them by AirDrop. You place each icon yourself on the iPhone, in about 30 seconds per app. Any app works. A Shortcuts banner shows for a second when the app opens, and these icons show no notification badges. **New** makes icons only for apps added since, in the same design.
 
@@ -143,7 +145,7 @@ Customise is in beta. It reopens where you left it.
 - **Only Apply writes to the iPhone.** The AI, a template, an agent or a script can only propose.
 - **Backup, write, readback.** The whole layout is saved before each write and read back after it.
 - **Restore** any backup from the Backups menu.
-- **Apps are never deleted.** dIOSgen moves and groups icons. It doesn't remove apps or touch their data.
+- **Nothing deleted behind your back.** dIOSgen moves and groups icons. It deletes only the apps you tick in « To delete », over USB, after you confirm a backup.
 - **Widgets, the Dock and existing folders** stay where they are unless a template or your request includes them.
 
 ## What dIOSgen can't do
@@ -155,7 +157,7 @@ Customise is in beta. It reopens where you left it.
 
 ## Pricing
 
-dIOSgen is free, all of it: sorting, templates, widget pages, wallpapers and icons. No account, no subscription. The only possible cost is an online AI you choose to use with your own key (OpenAI, Claude, Gemini…), billed by that provider. Apple's model and Ollama cost nothing.
+dIOSgen is free, all of it: sorting, templates, wallpapers and icons, and widget pages when they arrive. No account, no subscription. The only possible cost is an online AI you choose to use with your own key (OpenAI, Claude, Gemini…), billed by that provider. Apple's model and Ollama cost nothing.
 
 ## Feedback
 
