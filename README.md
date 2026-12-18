@@ -6,7 +6,7 @@
 
 <p align="center">
   A Mac app that organises your iPhone Home Screen, over Wi-Fi, with the AI of your choice.<br>
-  Free. Pro version planned.
+  Free.
 </p>
 
 <p align="center">
@@ -151,7 +151,7 @@ Open **Personnaliser**:
 
 ## Pricing
 
-All of the sorting is free, with Apple's model, Ollama or your own AI. A **Pro** version is planned at €9.99, paid once: hosted AI with no key or account, widget pages, and automatic updates. Nothing about Pro is final yet.
+dIOSgen is free, all of it: sorting, templates, widget pages, wallpapers and icons. No account, no subscription. The only possible cost is an online AI you choose to use with your own key (OpenAI, Claude, Gemini…), billed by that provider. Apple's model and Ollama cost nothing.
 
 ## Feedback
 
