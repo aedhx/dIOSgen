@@ -1,0 +1,43 @@
+--- a/ios_homescreen/ui/app.py	2026-12-16 22:01:46
++++ b/ios_homescreen/ui/app.py	2026-12-16 22:01:46
+@@ -237,6 +237,12 @@
+     async def backups(request: Request) -> Response:
+         return JSONResponse({"backups": session.backups(), "directory": "backups"})
+ 
++    async def backup(request: Request) -> Response:
++        try:
++            return JSONResponse(session.backup_view(request.path_params["name"]))
++        except Exception as exc:
++            return _handle(exc)
++
+     async def restore(request: Request) -> Response:
+         try:
+             data = await _body(request)
+@@ -301,6 +307,7 @@
+         Route("/api/job/events", job_events, methods=["GET"]),
+         Route("/api/backups", backups, methods=["GET"]),
+         Route("/api/backups/restore", restore, methods=["POST"]),
++        Route("/api/backups/{name}", backup, methods=["GET"]),
+         Route("/api/export", export, methods=["POST"]),
+         Route("/api/import", import_, methods=["POST"]),
+         Route("/api/icons", icons, methods=["GET"]),
+--- a/ios_homescreen/ui/session.py	2026-12-16 22:01:46
++++ b/ios_homescreen/ui/session.py	2026-12-16 22:01:46
+@@ -946,6 +946,17 @@
+         """A backup by its plain file name in the backup directory, nothing else."""
+         return find_backup(self.settings.backup_dir, name, allow_paths=False)
+ 
++    def backup_view(self, name: str) -> dict[str, Any]:
++        """dIOSgen: what restoring a backup would show, for a preview."""
++        if self.read is None:
++            raise NoRead("read the phone first")
++        target = api.load_backup(self.backup_path(name))
++        view = describe({"state": target, "apps": self.read.get("apps", {})})
++        for page, pins in zip(view["pages"], target.get(PINS_KEY) or []):
++            if pins:
++                page["pins"] = pins
++        return view
++
+     def backups(self) -> list[dict[str, Any]]:
+         if self.settings.showcase is not None:
+             return []
