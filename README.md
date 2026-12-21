@@ -35,6 +35,10 @@
 
 Found a bug or want a feature? [Open an issue](../../issues). To hear about new versions: **Watch › Custom › Releases**. The app also updates itself.
 
+## Support
+
+dIOSgen is free. If it saves you time, you can [buy me a coffee on Ko-fi](https://ko-fi.com/antoinedx).
+
 ## Credits
 
 Built on [Rejig](https://github.com/rejig-app/rejig) (MIT), [ios-homescreen](https://github.com/YakupEmreYerli/ios-homescreen) by Yakup Emre Yerli (MIT), [pymobiledevice3](https://github.com/doronz88/pymobiledevice3) (GPL-3.0-or-later) and [Sparkle](https://sparkle-project.org) (MIT). The engine dIOSgen bundles, with its source, is at [aedhx/dIOSgen-engine](https://github.com/aedhx/dIOSgen-engine).
