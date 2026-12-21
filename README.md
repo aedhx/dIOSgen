@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/aedhx/dIOSgen/releases/latest/download/dIOSgen.dmg"><img src="https://img.shields.io/badge/Download_for_Mac-000000?style=for-the-badge&logo=apple&logoColor=white" alt="Download for Mac"></a>
+  <a href="https://github.com/aedhx/dIOSgen/releases/download/v0.9.0/dIOSgen-0.9.0.dmg"><img src="https://img.shields.io/badge/Download_for_Mac-000000?style=for-the-badge&logo=apple&logoColor=white" alt="Download for Mac"></a>
   &nbsp;
   <a href="https://diosgen.adx.cool"><img src="https://img.shields.io/badge/See_it_in_action-ffffff?style=for-the-badge&logoColor=black" alt="See it in action"></a>
 </p>
