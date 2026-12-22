@@ -1,0 +1,16 @@
+dIOSgen: /api/state names the iPhone that was read by its UDID, so that the app deletes apps only from that
+iPhone (two iPhones can share a name). Applies after the other patches to ios_homescreen/ui/session.py.
+ios-homescreen is MIT-licensed, Copyright (c) 2026 Yakup Emre Yerli (full notice in
+THIRD_PARTY_NOTICES.md). This patch is MIT.
+
+--- a/ios_homescreen/ui/session.py
++++ b/ios_homescreen/ui/session.py
+@@ -832,6 +832,8 @@
+             read = {
+                 "file": self.read_file.name if self.read_file else None,
+                 "at": self.read_at,
++                # dIOSgen: which iPhone this read came from; a name is not enough to tell two apart.
++                "udid": (self.read.get("device") or {}).get("udid"),
+                 "view": self.view,
+                 # Showcase with a ``before`` layout: what the editor starts from.
+                 "draft": self.draft_view,
