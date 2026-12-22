@@ -41,6 +41,10 @@ dIOSgen is free. If it saves you time, you can [buy me a coffee on Ko-fi](https:
 
 ## Credits
 
-Built on [Rejig](https://github.com/rejig-app/rejig) (MIT), [ios-homescreen](https://github.com/YakupEmreYerli/ios-homescreen) by Yakup Emre Yerli (MIT), [pymobiledevice3](https://github.com/doronz88/pymobiledevice3) (GPL-3.0-or-later) and [Sparkle](https://sparkle-project.org) (MIT). The engine dIOSgen bundles, with its source, is at [aedhx/dIOSgen-engine](https://github.com/aedhx/dIOSgen-engine).
+Built on [Rejig](https://github.com/rejig-app/rejig) (MIT), [ios-homescreen](https://github.com/YakupEmreYerli/ios-homescreen) by Yakup Emre Yerli (MIT), [pymobiledevice3](https://github.com/doronz88/pymobiledevice3) (GPL-3.0-or-later) and [Sparkle](https://sparkle-project.org) (MIT).
+
+## What is in this repository
+
+[`engine/`](https://github.com/aedhx/dIOSgen/tree/main/engine) is the source of the engine dIOSgen bundles to talk to the iPhone, under the GPL-3.0 ([license](https://github.com/aedhx/dIOSgen/blob/main/engine/LICENSE)). That license covers `engine/` only. The Mac app is a separate program and its code is not published.
 
 <sub>dIOSgen is not affiliated with Apple. iPhone, iOS, macOS and Apple Intelligence are trademarks of Apple Inc.</sub>

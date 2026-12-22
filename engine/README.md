@@ -1,6 +1,6 @@
 # dIOSgen engine
 
-The engine that [dIOSgen](https://diosgen.adx.cool) bundles to read and write an iPhone's Home Screen. This repository
+The engine that [dIOSgen](https://diosgen.adx.cool) bundles to read and write an iPhone's Home Screen. This folder
 is its corresponding source: dIOSgen ships it inside the app, and pymobiledevice3 is under the GPL-3.0.
 
 - **What it is:** [ios-homescreen](https://github.com/YakupEmreYerli/ios-homescreen) (MIT), pinned in
@@ -13,5 +13,6 @@ is its corresponding source: dIOSgen ships it inside the app, and pymobiledevice
 - **Build it yourself:** `PYTHON_BIN=/path/to/python3.13 bash install.sh`, then run the tests with
   `.venv/bin/python -m pytest tests`.
 
-Notices and licenses: `THIRD_PARTY_NOTICES.md`. The patches and launchers here are under the GPL-3.0 (`LICENSE`).
-dIOSgen itself is a separate program that talks to this engine; its code is not published.
+Notices and licenses: `THIRD_PARTY_NOTICES.md`. The patches and launchers here are under the GPL-3.0 (`LICENSE`),
+which covers this folder only.
+The dIOSgen app is a separate program that talks to this engine; its code is not published.
